@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        --background: 0.145 0 0;
+        --foreground: 0.985 0 0;
+        --card: 0.205 0 0;
+        --card-foreground: 0.985 0 0;
+        --popover: 0.269 0 0;
+        --popover-foreground: 0.985 0 0;
+        --primary: 0.7 0.25 165;
+        --primary-foreground: 0.145 0 0;
+        --secondary: 0.269 0 0;
+        --secondary-foreground: 0.985 0 0;
+        --muted: 0.269 0 0;
+        --muted-foreground: 0.708 0 0;
+        --accent: 0.371 0 0;
+        --accent-foreground: 0.985 0 0;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.205 0 0;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.7 0.25 165;
+        --chart-1: 0.7 0.25 165;
+        --chart-2: 0.696 0.17 280;
+        --chart-3: 0.769 0.188 70.08;
+        --chart-4: 0.627 0.265 303.9;
+        --chart-5: 0.645 0.246 16.439;
+        --sidebar: 0.205 0 0;
+        --sidebar-foreground: 0.985 0 0;
+        --sidebar-primary: 0.7 0.25 165;
+        --sidebar-primary-foreground: 0.985 0 0;
+        --sidebar-accent: 0.269 0 0;
+        --sidebar-accent-foreground: 0.985 0 0;
+        --sidebar-border: 1 0 0 / 10%;
+        --sidebar-ring: 0.439 0 0;
+        
+        /* VIP Theme Colors - Gold */
+        --vip: 0.75 0.18 85;
+        --vip-foreground: 0.145 0 0;
+        --vip-card: 0.25 0 0;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Orbitron', 'Inter', system-ui, sans-serif;
+        font-weight: 700;
+    }
+}
+
+@layer components {
+    .neon-text {
+        text-shadow: 0 0 10px oklch(var(--primary) / 0.5),
+                     0 0 20px oklch(var(--primary) / 0.3),
+                     0 0 30px oklch(var(--primary) / 0.2);
+    }
+    
+    .neon-glow {
+        box-shadow: 0 0 10px oklch(var(--primary) / 0.3),
+                    0 0 20px oklch(var(--primary) / 0.2);
+    }
+    
+    .vip-text {
+        color: oklch(var(--vip));
+        text-shadow: 0 0 10px oklch(var(--vip) / 0.5),
+                     0 0 20px oklch(var(--vip) / 0.3);
+    }
+    
+    .vip-theme {
+        --primary: var(--vip);
+        --primary-foreground: var(--vip-foreground);
+    }
+    
+    .border-vip {
+        border-color: oklch(var(--vip) / 0.3);
+    }
+    
+    .bg-vip-card {
+        background: linear-gradient(135deg, 
+            oklch(var(--vip-card)) 0%, 
+            oklch(var(--card)) 100%);
+    }
+}
+
+@layer utilities {
+    .animate-fade-in {
+        animation: fadeIn 1s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}

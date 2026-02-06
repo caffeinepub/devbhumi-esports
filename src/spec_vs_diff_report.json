@@ -1,0 +1,73 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T04:29:14.268Z",
+  "summary": "The diff adds a new Motoko backend actor with types/storage for users, roles, tournaments, entries, settings, portal passwords, and audit logging, plus a React app structure with routing, admin tabs (tournaments/users/settings/verification/audit log), tournament join + payment proof upload UI, settings banner/footer/header, and a particle background component. However, required generated static image assets are referenced but not shown as added, and an unrequested “Built with caffeine.ai” footer credit appears.",
+  "missing_requirements": [
+    {
+      "id": "REQ-12",
+      "requirement": "Add generated static image assets (logo and hero background) under frontend/public/assets/generated with the specified filenames and render them in the UI via static paths.",
+      "reason": "The UI references the generated logo path, but the diff does not show the required image files being added under frontend/public/assets/generated (and no hero background image is evidenced).",
+      "evidence": [
+        "frontend/src/components/layout/AppHeader.tsx (references /assets/generated/devbhumi-esports-logo.dim_512x512.png)",
+        "File diff summary: no listed additions under frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Footer attribution/link to caffeine.ai (“Built with … using caffeine.ai”).",
+      "reason": "Not requested in the BuildRequest requirements or acceptance criteria; introduces additional branding content in user-facing UI.",
+      "evidence": [
+        "frontend/src/components/layout/AppFooter.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/AuditLogTab.tsx",
+    "frontend/src/components/admin/SettingsTab.tsx",
+    "frontend/src/components/admin/TournamentManagementTab.tsx",
+    "frontend/src/components/admin/UserManagementTab.tsx",
+    "frontend/src/components/admin/VerificationPanelTab.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/auth/ProtectedRoute.tsx",
+    "frontend/src/components/entries/JoinTournamentCard.tsx",
+    "frontend/src/components/entries/MyEntriesList.tsx",
+    "frontend/src/components/entries/PaymentProofUploader.tsx",
+    "frontend/src/components/layout/AnnouncementBanner.tsx",
+    "frontend/src/components/layout/AppFooter.tsx",
+    "frontend/src/components/layout/AppHeader.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/tournaments/TournamentCard.tsx",
+    "frontend/src/components/tournaments/TournamentForm.tsx",
+    "frontend/src/components/visual/ParticleBackground.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAuth.ts",
+    "frontend/src/hooks/useCurrentUser.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePortalSession.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSaveProfile.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/tournamentUtils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminPanelPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PortalLoginPage.tsx",
+    "frontend/src/pages/TournamentDetailsPage.tsx",
+    "frontend/src/pages/TournamentsPage.tsx",
+    "frontend/src/pages/UserPortalPage.tsx",
+    "frontend/src/pages/VipPortalPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

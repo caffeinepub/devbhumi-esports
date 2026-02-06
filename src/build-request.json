@@ -1,0 +1,263 @@
+{
+  "kind": "build_request",
+  "title": "DevBhumi Esports on Internet Computer (Motoko + React) — Full Platform Re-implementation",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity (II) authentication and session handling in the React app, and use the authenticated principal as the backend user identifier for all protected actions (tournaments, entries, admin actions, portal access).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-9",
+          "msg-12"
+        ],
+        "quotes": [
+          "build app",
+          "A) Re‑implement your entire system using Internet Computer equivalents"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity in the frontend",
+        "Backend methods that mutate user data require a caller principal (no anonymous write access)",
+        "Frontend shows a clear logged-in/logged-out state and gates protected pages accordingly"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a Motoko data model for user profiles and roles with the roles: Main Admin, Co-Admin, VIP, and User, and implement role assignment and enforcement for all admin-only and VIP-only capabilities.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Main Admin, Co-Admin, VIP, and User roles"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend persists a user profile keyed by principal with display name and role flags",
+        "Only Main Admin can assign or revoke Co-Admin and VIP roles",
+        "Role checks are enforced server-side (not only via frontend gating)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement tournament CRUD (create/edit/delete/list/details) with the specified fields (name, game, description, prize pool, entry fee, max players, match time, room ID, room password, status, thumbnail) and statuses (Upcoming, Live, Completed, Cancelled), with admin-only write access and public read access.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "CRUD Operations: Create, edit, delete tournaments",
+          "Fields: Name, game, description, prize pool, entry fee, max players, match time, room ID/password, status, thumbnail",
+          "Statuses: Upcoming, Live, Completed, Cancelled"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admins (Main Admin, Co-Admin) can create, edit, and delete tournaments from an admin UI",
+        "All users can browse tournaments and view non-sensitive details",
+        "Tournament status is validated to one of: Upcoming, Live, Completed, Cancelled"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Enforce secure visibility rules for tournament room credentials (room ID/password): only show credentials to (a) admins, or (b) verified participants of that tournament; non-verified users must never receive credentials from the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Room ID & password hidden",
+          "Visible only to: Admins OR Verified participants (payment_status = 'verified')"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A backend tournament details endpoint returns room credentials only when the caller is authorized",
+        "Frontend displays room credentials only when returned by the backend (no hardcoded bypass)",
+        "Unauthorized callers cannot retrieve credentials even if they know the tournament ID"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement tournament entry registration and a UPI manual payment proof workflow: users can join a tournament, submit a payment proof (image upload), and track payment status (Pending/Verified/Rejected); admins can review, approve, or reject entries.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Users upload payment proof",
+          "Admin Verification: Admins review and approve/reject payments",
+          "payment_status = 'verified'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A logged-in user can create an entry for a tournament and upload a payment screenshot/proof",
+        "Admins can list entries, view the uploaded proof, and set status to Verified or Rejected",
+        "Users can view their own entries and see current status (Pending/Verified/Rejected)"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add VIP discounts to tournament entry fee calculations: VIP users see discounted pricing and the backend enforces the discounted amount when recording payment expectations for VIP entries.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "VIP Discounts: Automatic price reduction for VIP members",
+          "Dynamic pricing showing discounted entry fees"
+        ]
+      },
+      "acceptanceCriteria": [
+        "VIP users see a discounted entry fee in the tournament UI",
+        "Non-VIP users see the standard entry fee",
+        "Backend stores the effective fee used for the entry (VIP discounted or standard) based on the caller’s role"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build the admin panel (“Mountain Palace”) with tabs for: Verification Panel (review entries and payment proofs), Tournament Management (CRUD), User Management (assign roles and toggle active status), and Settings (announcement banner, UPI ID, social links, portal passwords, theme customization).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Mountain Palace (Admin Panel)",
+          "Verification Panel",
+          "Tournament Management",
+          "User Management",
+          "Settings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin panel is accessible only to admins after authentication",
+        "Verification tab supports approve/reject flows for entries",
+        "Settings updates persist and are reflected in the public UI (e.g., announcement banner, UPI ID)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement the Secret Portal System: a hidden entry on the homepage leading to password-protected portals for Admin, User, and VIP; backend must store and verify portal password hashes and enforce role requirements after verification.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Secret Portal System",
+          "Access via hidden button on homepage",
+          "Password-protected",
+          "Admin Portal",
+          "User Portal",
+          "VIP Portal"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage contains a non-obvious portal entry that navigates to portal login",
+        "Portal access requires entering the correct portal password (verified server-side)",
+        "After portal verification, users are routed only to portals allowed for their role (Admin/VIP/User)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement User Portal and VIP Portal pages: User Portal shows profile and tournament participation stats and entry history; VIP Portal uses a distinct gold-themed UI and shows VIP membership/tier and VIP benefits (including discounted entry fees).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "User Portal Features",
+          "VIP Portal Features",
+          "Golden-themed UI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User Portal shows the logged-in user’s profile and entry history with statuses",
+        "VIP Portal is only accessible to VIP users and has a visibly distinct gold theme",
+        "VIP Portal displays discounted pricing information consistent with backend calculations"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement audit logging for sensitive admin actions (e.g., viewing payment proofs, approving/rejecting payments, role changes, settings changes) and provide an admin UI to view recent audit events.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "admin_audit_log",
+          "Tracks sensitive data access"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend records an audit log entry for each sensitive action with actor principal, action type, target identifiers, and timestamp",
+        "Main Admin can view the audit log in the admin panel",
+        "Audit log entries are immutable from the UI (read-only list)"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a cohesive premium dark gaming visual theme (no blue/purple as primary accents) with neon highlights, Orbitron-style headings and Inter-style body typography, and an animated particle background effect; apply consistently across public pages, portals, and admin panel.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Dark gaming aesthetic with neon accents, animated particle backgrounds, and custom typography (Orbitron + Inter)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All major pages share a consistent dark neon design system (colors, spacing, typography)",
+        "A particle-like animated background is visible on the homepage (and optionally other key pages) without blocking usability",
+        "No blue/purple is used as the primary accent color unless explicitly configured via settings"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add generated static image assets required for the UI (logo and hero background) under frontend/public/assets/generated and render them in the UI (e.g., homepage header/hero and navigation branding) without serving them through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "premium, production-ready esports tournament platform",
+          "dark gaming aesthetic with neon accents"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated with the specified filenames",
+        "Frontend references these assets directly via static paths",
+        "App builds without needing backend endpoints for these images"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication; do not implement third-party authentication providers.",
+    "Backend must remain a single Motoko actor (all Motoko logic in backend/main.mo).",
+    "Do not edit files under frontend/src/components/ui or other frontend immutable paths listed in SYSTEM_CONTEXT; compose them instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Do not integrate Supabase, Postgres, RLS policies, or Edge Functions.",
+    "Do not integrate external email providers (e.g., Resend) or email-based password reset flows.",
+    "Do not implement real-time updates via WebSockets; rely on polling/refresh patterns suitable for React Query."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Esports platform wordmark logo, neon-accent on dark background (devbhumi-esports-logo.dim_512x512.png)",
+      "Dark gaming hero background with subtle neon particles and abstract shapes (devbhumi-hero-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

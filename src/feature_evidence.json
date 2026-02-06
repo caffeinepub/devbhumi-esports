@@ -1,0 +1,252 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-internet-identity-ii-authentication-and-session-handling-in-the-react-app-and-use-the-authenticated-principal-as-the-backend-user-identifier-for-all-protected-actions-tournaments-entries-admin-actions-portal-access",
+      "featureTitle": "Implement Internet Identity (II) authentication and session handling in the React app, and use the authenticated principal as the backend user identifier for all protected actions (tournaments, entries, admin actions, portal access).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/components/auth/ProtectedRoute.tsx",
+        "frontend/src/hooks/useAuth.ts",
+        "frontend/src/hooks/useCurrentUser.ts",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-tournament-crud-create-edit-delete-list-details-with-the-specified-fields-name-game-description-prize-pool-entry-fee-max-players-match-time-room-id-room-password-status-thumbnail-and-statuses-upcoming-live-completed-cancelled-with-admin-only-write-access-and-public-read-access",
+      "featureTitle": "Implement tournament CRUD (create/edit/delete/list/details) with the specified fields (name, game, description, prize pool, entry fee, max players, match time, room ID, room password, status, thumbnail) and statuses (Upcoming, Live, Completed, Cancelled), with admin-only write access and public read access.",
+      "files": [
+        "frontend/src/components/admin/TournamentManagementTab.tsx",
+        "frontend/src/components/tournaments/TournamentCard.tsx",
+        "frontend/src/components/tournaments/TournamentForm.tsx",
+        "frontend/src/pages/TournamentDetailsPage.tsx",
+        "frontend/src/pages/TournamentsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-enforce-secure-visibility-rules-for-tournament-room-credentials-room-id-password-only-show-credentials-to-a-admins-or-b-verified-participants-of-that-tournament-non-verified-users-must-never-receive-credentials-from-the-backend",
+      "featureTitle": "Enforce secure visibility rules for tournament room credentials (room ID/password): only show credentials to (a) admins, or (b) verified participants of that tournament; non-verified users must never receive credentials from the backend.",
+      "files": [
+        "frontend/src/pages/TournamentDetailsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-tournament-entry-registration-and-a-upi-manual-payment-proof-workflow-users-can-join-a-tournament-submit-a-payment-proof-image-upload-and-track-payment-status-pending-verified-rejected-admins-can-review-approve-or-reject-entries",
+      "featureTitle": "Implement tournament entry registration and a UPI manual payment proof workflow: users can join a tournament, submit a payment proof (image upload), and track payment status (Pending/Verified/Rejected); admins can review, approve, or reject entries.",
+      "files": [
+        "frontend/src/components/admin/VerificationPanelTab.tsx",
+        "frontend/src/components/entries/JoinTournamentCard.tsx",
+        "frontend/src/components/entries/MyEntriesList.tsx",
+        "frontend/src/components/entries/PaymentProofUploader.tsx",
+        "frontend/src/pages/TournamentDetailsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-vip-discounts-to-tournament-entry-fee-calculations-vip-users-see-discounted-pricing-and-the-backend-enforces-the-discounted-amount-when-recording-payment-expectations-for-vip-entries",
+      "featureTitle": "Add VIP discounts to tournament entry fee calculations: VIP users see discounted pricing and the backend enforces the discounted amount when recording payment expectations for VIP entries.",
+      "files": [
+        "frontend/src/components/tournaments/TournamentCard.tsx",
+        "frontend/src/hooks/useCurrentUser.ts",
+        "frontend/src/pages/TournamentDetailsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-admin-panel-mountain-palace-with-tabs-for-verification-panel-review-entries-and-payment-proofs-tournament-management-crud-user-management-assign-roles-and-toggle-active-status-and-settings-announcement-banner-upi-id-social-links-portal-passwords-theme-customization",
+      "featureTitle": "Build the admin panel (“Mountain Palace”) with tabs for: Verification Panel (review entries and payment proofs), Tournament Management (CRUD), User Management (assign roles and toggle active status), and Settings (announcement banner, UPI ID, social links, portal passwords, theme customization).",
+      "files": [
+        "frontend/src/components/admin/SettingsTab.tsx",
+        "frontend/src/components/admin/UserManagementTab.tsx",
+        "frontend/src/pages/AdminPanelPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-secret-portal-system-a-hidden-entry-on-the-homepage-leading-to-password-protected-portals-for-admin-user-and-vip-backend-must-store-and-verify-portal-password-hashes-and-enforce-role-requirements-after-verification",
+      "featureTitle": "Implement the Secret Portal System: a hidden entry on the homepage leading to password-protected portals for Admin, User, and VIP; backend must store and verify portal password hashes and enforce role requirements after verification.",
+      "files": [
+        "frontend/src/hooks/usePortalSession.ts",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/PortalLoginPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-user-portal-and-vip-portal-pages-user-portal-shows-profile-and-tournament-participation-stats-and-entry-history-vip-portal-uses-a-distinct-gold-themed-ui-and-shows-vip-membership-tier-and-vip-benefits-including-discounted-entry-fees",
+      "featureTitle": "Implement User Portal and VIP Portal pages: User Portal shows profile and tournament participation stats and entry history; VIP Portal uses a distinct gold-themed UI and shows VIP membership/tier and VIP benefits (including discounted entry fees).",
+      "files": [
+        "frontend/src/pages/UserPortalPage.tsx",
+        "frontend/src/pages/VipPortalPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-audit-logging-for-sensitive-admin-actions-e-g-viewing-payment-proofs-approving-rejecting-payments-role-changes-settings-changes-and-provide-an-admin-ui-to-view-recent-audit-events",
+      "featureTitle": "Implement audit logging for sensitive admin actions (e.g., viewing payment proofs, approving/rejecting payments, role changes, settings changes) and provide an admin UI to view recent audit events.",
+      "files": [
+        "frontend/src/components/admin/AuditLogTab.tsx",
+        "frontend/src/pages/AdminPanelPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-cohesive-premium-dark-gaming-visual-theme-no-blue-purple-as-primary-accents-with-neon-highlights-orbitron-style-headings-and-inter-style-body-typography-and-an-animated-particle-background-effect-apply-consistently-across-public-pages-portals-and-admin-panel",
+      "featureTitle": "Create a cohesive premium dark gaming visual theme (no blue/purple as primary accents) with neon highlights, Orbitron-style headings and Inter-style body typography, and an animated particle background effect; apply consistently across public pages, portals, and admin panel.",
+      "files": [
+        "frontend/src/components/visual/ParticleBackground.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-required-for-the-ui-logo-and-hero-background-under-frontend-public-assets-generated-and-render-them-in-the-ui-e-g-homepage-header-hero-and-navigation-branding-without-serving-them-through-the-backend",
+      "featureTitle": "Add generated static image assets required for the UI (logo and hero background) under frontend/public/assets/generated and render them in the UI (e.g., homepage header/hero and navigation branding) without serving them through the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppHeader.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

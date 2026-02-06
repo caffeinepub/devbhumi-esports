@@ -1,0 +1,378 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "DevBhumi Esports (ICP + React) — Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Integrate Internet Identity authentication in React, manage session state, and gate protected UI using the authenticated principal.",
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity in the frontend",
+        "Frontend shows a clear logged-in/logged-out state and gates protected pages accordingly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app shell that reads Internet Identity state, renders a global layout, and wires authenticated vs unauthenticated routing behavior (protected pages gated client-side). Use the authorization component’s frontend guidance for login/logout cache clearing; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure QueryClient + InternetIdentityProvider are composed correctly and add any required top-level providers used for authenticated session UX (e.g., app-level user/profile context). Use the authorization component’s frontend guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "create",
+          "description": "Add an app-facing auth hook that derives isAuthenticated, principal string, and logout behavior (including React Query cache clearing) on top of useInternetIdentity + useActor. Use the authorization component’s frontend guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUser.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getCallerUserProfile/getCallerUserRole/isCallerAdmin and helpers for role-based UI gating (admin/VIP/user). Use the authorization component’s user-profile setup guidance (avoid profile modal flash); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a reusable login/logout button that calls Internet Identity login/clear and clears cached data on logout. Use the authorization component’s login button guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a modal prompting for display name on first login (when getCallerUserProfile returns null) and saving via saveCallerUserProfile. Use the authorization component’s profile setup guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Create a route wrapper that blocks access when not authenticated and optionally enforces role-based access for admin/VIP sections (client-side gating only). Use the authorization component’s access-control UI guidance; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide public tournament browsing (list/details) and admin-only tournament CRUD UI with all required fields and statuses.",
+      "acceptanceCriteria": [
+        "Admins (Main Admin, Co-Admin) can create, edit, and delete tournaments from an admin UI",
+        "All users can browse tournaments and view non-sensitive details",
+        "Tournament status is validated to one of: Upcoming, Live, Completed, Cancelled"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TournamentsPage.tsx",
+          "operation": "create",
+          "description": "Create a public tournaments list page that fetches and renders listTournaments, including status, fees, thumbnail, and key metadata."
+        },
+        {
+          "path": "frontend/src/pages/TournamentDetailsPage.tsx",
+          "operation": "create",
+          "description": "Create a tournament details page that fetches a safe view (getTournamentDetails) for public details and conditionally fetches authorized details via getTournamentWithCredentials when appropriate (see REQ-4)."
+        },
+        {
+          "path": "frontend/src/hooks/useTournaments.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listTournaments/getTournamentDetails/getTournamentWithCredentials and mutations for createTournament/updateTournament/deleteTournament, including client-side validation of status values before calling backend."
+        },
+        {
+          "path": "frontend/src/components/tournaments/TournamentCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable tournament card component used by the list page (thumbnail, name, game, status, entry fee/VIP fee, match time). Use shadcn-ui composition where helpful (do not edit immutable ui paths)."
+        },
+        {
+          "path": "frontend/src/components/tournaments/TournamentForm.tsx",
+          "operation": "create",
+          "description": "Create an admin-only tournament form supporting all required fields including thumbnail upload. Use blob-storage’s ExternalBlob on the frontend to upload/attach thumbnails; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/TournamentManagementTab.tsx",
+          "operation": "create",
+          "description": "Create the admin Tournament Management tab UI that lists tournaments with actions to create/edit/delete and uses TournamentForm."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "create",
+          "description": "Add routes for public tournament list and details pages and ensure navigation wiring exists (no orphan pages)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Ensure tournament room credentials are displayed only when authorized data is returned by the backend and never shown/derived on the client.",
+      "acceptanceCriteria": [
+        "Frontend displays room credentials only when returned by the backend (no hardcoded bypass)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TournamentDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Update tournament details UI to render room ID/password only if getTournamentWithCredentials returns them, and otherwise show a clear message (e.g., requires verified entry or admin)."
+        },
+        {
+          "path": "frontend/src/hooks/useTournaments.ts",
+          "operation": "modify",
+          "description": "Add guarded querying for getTournamentWithCredentials (only when authenticated) and ensure error handling does not leak credential placeholders."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement tournament entry registration and manual UPI payment proof workflow with user tracking and admin review actions.",
+      "acceptanceCriteria": [
+        "A logged-in user can create an entry for a tournament and upload a payment screenshot/proof",
+        "Admins can list entries, view the uploaded proof, and set status to Verified or Rejected",
+        "Users can view their own entries and see current status (Pending/Verified/Rejected)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useEntries.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for joinTournament/submitPaymentProof/getMyEntries/getPendingEntries/approvePayment/rejectPayment and per-entry status refresh patterns (polling/refresh)."
+        },
+        {
+          "path": "frontend/src/components/entries/JoinTournamentCard.tsx",
+          "operation": "create",
+          "description": "Create a join/register UI component for a tournament (authenticated-only) that calls joinTournament and transitions user to upload proof and status tracking."
+        },
+        {
+          "path": "frontend/src/components/entries/PaymentProofUploader.tsx",
+          "operation": "create",
+          "description": "Create an image uploader that converts the selected file into an ExternalBlob and submits via submitPaymentProof, with upload progress UX. Use the blob-storage component’s ExternalBlob frontend usage; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/entries/MyEntriesList.tsx",
+          "operation": "create",
+          "description": "Create a user-facing entries list showing tournament linkage and payment status (Pending/Verified/Rejected), used in User Portal (REQ-9)."
+        },
+        {
+          "path": "frontend/src/components/admin/VerificationPanelTab.tsx",
+          "operation": "create",
+          "description": "Create the admin Verification Panel tab listing pending entries and allowing approve/reject; display the uploaded proof via ExternalBlob.getDirectURL(). Use the blob-storage component’s frontend guidance; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/TournamentDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Wire join + payment proof submission UI into tournament details (authenticated users) and show current entry status for the logged-in user when available."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Display VIP discounts for entry fees in the UI and keep pricing display consistent with backend-enforced VIP fees.",
+      "acceptanceCriteria": [
+        "VIP users see a discounted entry fee in the tournament UI",
+        "Non-VIP users see the standard entry fee",
+        "VIP Portal displays discounted pricing information consistent with backend calculations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCurrentUser.ts",
+          "operation": "modify",
+          "description": "Expose helpers to determine VIP status from UserProfile.extendedRole and provide a single source of truth for effective fee display."
+        },
+        {
+          "path": "frontend/src/components/tournaments/TournamentCard.tsx",
+          "operation": "modify",
+          "description": "Update tournament list card to show entryFee vs vipEntryFee with clear VIP labeling when the viewer is VIP."
+        },
+        {
+          "path": "frontend/src/pages/TournamentDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Update tournament details UI to show standard and VIP pricing appropriately and ensure the expected payment amount messaging aligns with effective pricing shown."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build the Mountain Palace admin panel with tabs for verification, tournament management, user management, and settings; admins only.",
+      "acceptanceCriteria": [
+        "Admin panel is accessible only to admins after authentication",
+        "Verification tab supports approve/reject flows for entries",
+        "Settings updates persist and are reflected in the public UI (e.g., announcement banner, UPI ID)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPanelPage.tsx",
+          "operation": "create",
+          "description": "Create the Mountain Palace admin panel page with tab navigation for Verification Panel, Tournament Management, User Management, Settings, and Audit Log (REQ-10). Use shadcn-ui composition where helpful (Tabs, Card, Dialog, etc.); do not edit immutable ui paths."
+        },
+        {
+          "path": "frontend/src/components/admin/UserManagementTab.tsx",
+          "operation": "create",
+          "description": "Create User Management tab UI: listAllUsers, assignUserRole (extended roles), toggleUserActiveStatus, and clear admin-only UX messaging."
+        },
+        {
+          "path": "frontend/src/components/admin/SettingsTab.tsx",
+          "operation": "create",
+          "description": "Create Settings tab UI: load via getSettings, update via updateSettings, and allow portal password changes via setPortalPassword. Keep all user-facing text in English."
+        },
+        {
+          "path": "frontend/src/hooks/useSettings.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getPublicSettings/getSettings/updateSettings/setPortalPassword, including cache invalidation so public UI reflects updates."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Add an admin-only route for Mountain Palace and guard it with authentication + admin role checks (client-side gating) using ProtectedRoute. Use the authorization component’s access-control UI guidance; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement the secret portal entry and password-protected portal verification flow for Admin/User/VIP portals.",
+      "acceptanceCriteria": [
+        "Homepage contains a non-obvious portal entry that navigates to portal login",
+        "After portal verification, users are routed only to portals allowed for their role (Admin/VIP/User)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the homepage UI with a non-obvious portal entry that navigates to the portal login route, while keeping standard public navigation visible and usable."
+        },
+        {
+          "path": "frontend/src/pages/PortalLoginPage.tsx",
+          "operation": "create",
+          "description": "Create a portal login page that prompts for portal type (Admin/User/VIP) and password, calls verifyPortalPassword, and routes users to the allowed portal based on their role after successful verification."
+        },
+        {
+          "path": "frontend/src/hooks/usePortalSession.ts",
+          "operation": "create",
+          "description": "Implement a small portal-session helper (sessionStorage-based) to remember successful portal verification per session, and to clear it on logout."
+        },
+        {
+          "path": "frontend/src/components/portal/PortalGuard.tsx",
+          "operation": "create",
+          "description": "Create a guard component that requires (1) Internet Identity authentication and (2) successful portal verification for the requested portal type before rendering portal pages."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Wire routes for / (home), /portal (portal login), and per-portal routes (User/VIP/Admin destinations), ensuring portal pages are guarded by PortalGuard and role checks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement User Portal and VIP Portal pages with role-based access; VIP portal uses a distinct gold theme and shows VIP benefits and pricing.",
+      "acceptanceCriteria": [
+        "User Portal shows the logged-in user’s profile and entry history with statuses",
+        "VIP Portal is only accessible to VIP users and has a visibly distinct gold theme",
+        "VIP Portal displays discounted pricing information consistent with backend calculations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/UserPortalPage.tsx",
+          "operation": "create",
+          "description": "Create User Portal page showing current user profile (name), participation stats (derived client-side from getMyEntries/listTournaments as needed), and entry history using MyEntriesList."
+        },
+        {
+          "path": "frontend/src/pages/VipPortalPage.tsx",
+          "operation": "create",
+          "description": "Create VIP Portal page guarded for VIP users only, with a visually distinct gold-themed styling (scoped to the page/layout) and content for VIP benefits including discounted entry fee explanations."
+        },
+        {
+          "path": "frontend/src/components/portal/PortalLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared portal layout wrapper for User/VIP portals (and optionally Admin portal entry point) that renders consistent portal chrome and allows theme overrides (e.g., gold accents for VIP)."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register and wire navigation to User Portal and VIP Portal routes, ensuring VIP portal includes client-side VIP role gating and portal-session gating."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add an admin UI view for recent audit log events (read-only).",
+      "acceptanceCriteria": [
+        "Main Admin can view the audit log in the admin panel",
+        "Audit log entries are immutable from the UI (read-only list)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAuditLog.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for getAuditLog with limit controls and refetch behavior appropriate for an admin read-only list."
+        },
+        {
+          "path": "frontend/src/components/admin/AuditLogTab.tsx",
+          "operation": "create",
+          "description": "Create an Audit Log tab that displays recent audit events (timestamp, actor principal string, action, details) as a read-only list with basic filtering/search UI."
+        },
+        {
+          "path": "frontend/src/pages/AdminPanelPage.tsx",
+          "operation": "modify",
+          "description": "Wire the Audit Log tab into the Mountain Palace tabset and ensure it is accessible only to admins (and optionally only visible to main admin by using current user profile/role signals)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Apply a premium dark gaming theme with neon accents (no blue/purple primary), Orbitron headings, Inter body font, and an animated particle background effect.",
+      "acceptanceCriteria": [
+        "All major pages share a consistent dark neon design system (colors, spacing, typography)",
+        "A particle-like animated background is visible on the homepage (and optionally other key pages) without blocking usability",
+        "No blue/purple is used as the primary accent color unless explicitly configured via settings"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme tokens (CSS variables/Tailwind integration) for premium dark gaming styling with neon accent colors that are not primarily blue/purple; set Inter as body and Orbitron-style headings, and apply consistent base styles."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to support the dark neon design system (e.g., accent colors, glow shadows, typography tokens) aligned with the CSS variables, avoiding blue/purple as the primary accent."
+        },
+        {
+          "path": "frontend/src/components/visual/ParticleBackground.tsx",
+          "operation": "create",
+          "description": "Create an animated particle-like background component (canvas/SVG/DOM-based) that is performant and does not block interactions (pointer-events disabled where appropriate)."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Render ParticleBackground within the homepage hero/above-the-fold layout while keeping text/buttons usable and readable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add generated static logo and hero background image assets and render them from frontend/public without backend involvement.",
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated with the specified filenames",
+        "Frontend references these assets directly via static paths",
+        "App builds without needing backend endpoints for these images"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/devbhumi-esports-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static wordmark logo asset at frontend/public/assets/generated/devbhumi-esports-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/devbhumi-hero-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated static hero background asset at frontend/public/assets/generated/devbhumi-hero-bg.dim_1920x1080.png."
+        },
+        {
+          "path": "frontend/src/components/layout/AppHeader.tsx",
+          "operation": "create",
+          "description": "Create a shared header/navigation component that renders the static logo from frontend/public/assets/generated/devbhumi-esports-logo.dim_512x512.png and includes login/logout affordances."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Render the hero background using the static asset frontend/public/assets/generated/devbhumi-hero-bg.dim_1920x1080.png and ensure it integrates with the particle background and dark neon theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AppHeader into the global app layout so branding appears across public pages, portals, and admin panel."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "DevBhumi Esports — a premium, production-ready esports tournament platform with dark neon gaming UI, role-based access, tournaments, UPI payment verification, portals, and admin tooling; to be re-implemented on the Internet Computer using React + Motoko canisters and IC-native storage/auth equivalents (instead of Supabase/Lovable Cloud).",
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-ii-authentication-and-session-handling-in-the-react-app-and-use-the-authenticated-principal-as-the-backend-user-identifier-for-all-protected-actions-tournaments-entries-admin-actions-portal-access",
+      "title": "Implement Internet Identity (II) authentication and session handling in the React app, and use the authenticated principal as the backend user identifier for all protected actions (tournaments, entries, admin actions, portal access).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-tournament-crud-create-edit-delete-list-details-with-the-specified-fields-name-game-description-prize-pool-entry-fee-max-players-match-time-room-id-room-password-status-thumbnail-and-statuses-upcoming-live-completed-cancelled-with-admin-only-write-access-and-public-read-access",
+      "title": "Implement tournament CRUD (create/edit/delete/list/details) with the specified fields (name, game, description, prize pool, entry fee, max players, match time, room ID, room password, status, thumbnail) and statuses (Upcoming, Live, Completed, Cancelled), with admin-only write access and public read access.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enforce-secure-visibility-rules-for-tournament-room-credentials-room-id-password-only-show-credentials-to-a-admins-or-b-verified-participants-of-that-tournament-non-verified-users-must-never-receive-credentials-from-the-backend",
+      "title": "Enforce secure visibility rules for tournament room credentials (room ID/password): only show credentials to (a) admins, or (b) verified participants of that tournament; non-verified users must never receive credentials from the backend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-tournament-entry-registration-and-a-upi-manual-payment-proof-workflow-users-can-join-a-tournament-submit-a-payment-proof-image-upload-and-track-payment-status-pending-verified-rejected-admins-can-review-approve-or-reject-entries",
+      "title": "Implement tournament entry registration and a UPI manual payment proof workflow: users can join a tournament, submit a payment proof (image upload), and track payment status (Pending/Verified/Rejected); admins can review, approve, or reject entries.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-vip-discounts-to-tournament-entry-fee-calculations-vip-users-see-discounted-pricing-and-the-backend-enforces-the-discounted-amount-when-recording-payment-expectations-for-vip-entries",
+      "title": "Add VIP discounts to tournament entry fee calculations: VIP users see discounted pricing and the backend enforces the discounted amount when recording payment expectations for VIP entries.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-admin-panel-mountain-palace-with-tabs-for-verification-panel-review-entries-and-payment-proofs-tournament-management-crud-user-management-assign-roles-and-toggle-active-status-and-settings-announcement-banner-upi-id-social-links-portal-passwords-theme-customization",
+      "title": "Build the admin panel (“Mountain Palace”) with tabs for: Verification Panel (review entries and payment proofs), Tournament Management (CRUD), User Management (assign roles and toggle active status), and Settings (announcement banner, UPI ID, social links, portal passwords, theme customization).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-secret-portal-system-a-hidden-entry-on-the-homepage-leading-to-password-protected-portals-for-admin-user-and-vip-backend-must-store-and-verify-portal-password-hashes-and-enforce-role-requirements-after-verification",
+      "title": "Implement the Secret Portal System: a hidden entry on the homepage leading to password-protected portals for Admin, User, and VIP; backend must store and verify portal password hashes and enforce role requirements after verification.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-user-portal-and-vip-portal-pages-user-portal-shows-profile-and-tournament-participation-stats-and-entry-history-vip-portal-uses-a-distinct-gold-themed-ui-and-shows-vip-membership-tier-and-vip-benefits-including-discounted-entry-fees",
+      "title": "Implement User Portal and VIP Portal pages: User Portal shows profile and tournament participation stats and entry history; VIP Portal uses a distinct gold-themed UI and shows VIP membership/tier and VIP benefits (including discounted entry fees).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-audit-logging-for-sensitive-admin-actions-e-g-viewing-payment-proofs-approving-rejecting-payments-role-changes-settings-changes-and-provide-an-admin-ui-to-view-recent-audit-events",
+      "title": "Implement audit logging for sensitive admin actions (e.g., viewing payment proofs, approving/rejecting payments, role changes, settings changes) and provide an admin UI to view recent audit events.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-cohesive-premium-dark-gaming-visual-theme-no-blue-purple-as-primary-accents-with-neon-highlights-orbitron-style-headings-and-inter-style-body-typography-and-an-animated-particle-background-effect-apply-consistently-across-public-pages-portals-and-admin-panel",
+      "title": "Create a cohesive premium dark gaming visual theme (no blue/purple as primary accents) with neon highlights, Orbitron-style headings and Inter-style body typography, and an animated particle background effect; apply consistently across public pages, portals, and admin panel.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-required-for-the-ui-logo-and-hero-background-under-frontend-public-assets-generated-and-render-them-in-the-ui-e-g-homepage-header-hero-and-navigation-branding-without-serving-them-through-the-backend",
+      "title": "Add generated static image assets required for the UI (logo and hero background) under frontend/public/assets/generated and render them in the UI (e.g., homepage header/hero and navigation branding) without serving them through the backend.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Authentication & security: email/password signup with verification, password recovery (1-hour links), rate limiting, password strength indicator, RLS policies",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Role-based access system: Main Admin, Co-Admin, VIP, User permissions and data visibility rules",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Tournament system CRUD: fields (game, prize pool, entry fee, max players, match time, room credentials, status, thumbnail) and statuses (Upcoming/Live/Completed/Cancelled)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Secure tournament credential visibility via Supabase views (room ID/password only for admins or verified participants)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "UPI-based payment flow: configurable UPI/QR, screenshot upload to secure storage, admin verification approve/reject, VIP discount pricing, signed URLs (1-hour)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Email notifications via Resend + Edge Functions: registration confirmation, payment verified/rejected, password reset",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Admin panel (Mountain Palace): verification panel with realtime stats, tournament management, user management, settings (banner, UPI, socials, portal passwords, theme colors)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Secret portal system: hidden homepage entry; password-protected Admin/User/VIP portals with role requirements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "VIP portal features: golden UI, VIP profile card/tier, benefit tracking, discounted entry fees, exclusive tournaments, realtime updates",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "User portal features: profile display, participation stats, entry history with status, quick actions to browse tournaments",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "UI/UX: dark neon theme, particle animated background, responsive mobile-first, Orbitron+Inter typography, shadcn/ui variants, Supabase Realtime live sync",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Database schema + secure views + audit logging: profiles, user_roles, tournaments, tournament_entries, app_settings, portal_access, admin_audit_log; masked PII views for Co-Admin",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Edge functions: send-tournament-email, send-password-reset (with rate limiting), verify-portal-password",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Create a Motoko data model for user profiles and roles with the roles: Main Admin, Co-Admin, VIP, and User, and implement role assignment and enforcement for all admin-only and VIP-only capabilities.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "architectural_notes": [
+    "Architecture direction change: Re-implement Supabase-based design on Internet Computer (Motoko canisters for backend/data/auth/roles; IC-native storage for uploads; IC-equivalent email/rate limiting/audit logging).",
+    "Confirmed build direction: choose option A — full feature-parity re-implementation on Internet Computer (React+TS frontend; Motoko canisters for backend/auth/roles/data; IC-native storage/services replacing Supabase Postgres/RLS/Realtime/Edge Functions)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Esports platform wordmark logo, neon-accent on dark background (devbhumi-esports-logo.dim_512x512.png)\n- Dark gaming hero background with subtle neon particles and abstract shapes (devbhumi-hero-bg.dim_1920x1080.png)",
+  "generatedImages": [
+    {
+      "filename": "devbhumi-esports-logo.dim_512x512.png",
+      "description": "Esports platform wordmark logo, neon-accent on dark background",
+      "targetWidth": 512,
+      "targetHeight": 512
+    },
+    {
+      "filename": "devbhumi-hero-bg.dim_1920x1080.png",
+      "description": "Dark gaming hero background with subtle neon particles and abstract shapes",
+      "targetWidth": 1920,
+      "targetHeight": 1080
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "DevBhumi Esports",
+  "clarification_mode": "pro",
+  "clarification_rounds": 0
+}

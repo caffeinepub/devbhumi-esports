@@ -1,0 +1,7 @@
+{
+  "frontend/src/components/admin/SettingsTab.tsx": "Admin settings tab for managing announcement banner, UPI ID, and portal passwords with proper PortalType enum usage.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that prompts for display name and saves profile with undefined extendedRole.",
+  "frontend/src/components/entries/MyEntriesList.tsx": "Table component displaying user's tournament entries with status badges and navigation using useNavigate hook.",
+  "frontend/src/components/tournaments/TournamentCard.tsx": "Tournament card component with click navigation using useNavigate instead of Link for dynamic routes.",
+  "frontend/src/components/tournaments/TournamentForm.tsx": "Form component for creating and editing tournaments with proper Status enum usage and typed form data."
+}
